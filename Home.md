@@ -180,7 +180,7 @@ selfFric 0.1
 ground 0.1 0
 ```
 
-The above script set the bottom box to be kinematically moved by a velocity of (1, 1, 1) m/s:
+The above script sets the bottom box to kinematically move by a velocity of (1, 1, 1) m/s:
 
 ![transMCO](https://github.com/ipc-sim/IPC/blob/master/wiki/img/transMCO.gif)
 
@@ -196,11 +196,11 @@ selfFric 0.1
 
 ground 0.1 0
 ```
-The above script set the bottom box to be kinematically rotated (around its current axis-aligned bounding box center) by an angular velocity of (10, 90, 0) degree/s in Euler’s angle representation:
+The above script sets the bottom box to kinematically rotate (around its current axis-aligned bounding box center) by an angular velocity of (10, 90, 0) degree/s in Euler’s angle representation:
 
 ![rotMCO](https://github.com/ipc-sim/IPC/blob/master/wiki/img/rotMCO.gif)
 
-### Codimensional
+### Codimensional Collisions
 Since IPC contact handling is based on distances, it directly supports codimensional (surfaces, edges, points) kinematic collision objects!
 
 <em>But note that currently, IPC does not include codimensional objects simulation like discrete shells or rods.</em>
