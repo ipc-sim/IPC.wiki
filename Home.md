@@ -365,10 +365,10 @@ ground 0.1 0
 
 ![attach](https://github.com/ipc-sim/IPC/blob/master/wiki/img/attach.gif)
 
-Note the initial gap here is barely visible. In our experience we can set IPC’s contact gap as small as practically needed; i.e., even small enough to fool the ray intersection checks in rendering algorithms. Thus rendering of transparent objects with IPC's small gaps can even have artifacts for valid non-intersecting configurations of the contact surfaces (so, for example, to render the IPC “squeeze out” example, we manually set offsets in the renderer despite having physically correct non-intersecting shapes). Similarly, no two objects can have 0 distance separation : ); even atoms are separate from each other. 
+Note the initial gap here is barely visible. In our experience we can set IPC’s contact gap as small as practically needed; i.e., even small enough to fool the ray intersection checks in rendering algorithms. Thus rendering of transparent objects with IPC's small gaps can even have artifacts for valid non-intersecting configurations of the contact surfaces (so, for example, to render the IPC “squeeze out” example, we manually set offsets in the renderer despite having physically correct non-intersecting shapes). Similarly, no two objects can have 0-distance separation : ); even atoms are at distance from each other. 
 
-### Newmark Integration with Lagged Rayleigh Damping
-IPC supports using Newmark time integration for better energy preservation. This can be simply done by explicitly setting the time integration method. 
+### Newmark Time-Integration
+Along with implicit Euler, IPC currently supports implicit Newmark time integration. Other time integrators will be added soon. Implicit Newmark can be applied for improved energy preservation and control. To change the time integrator we can simply set the time integration method. 
 
 For example, the following script uses `timeIntegration` keyword to set Newmark (`NM`) to be the time integrator for the stiffer boxes scene without friction. By default, `timeIntegration` is set to `BE` (backward Euler). `input/tutorialExamples/advanced/2cubesFall_NM.txt`:
 ```diff
@@ -385,8 +385,8 @@ time 5 0.005
 + timeIntegration NM
 + dampingRatio 0.1
 ```
-Here we also enable lagged Rayleigh damping using `dampingRatio` for the stability of Newmark integration and also for emulating reality. The number (say x) followed by `dampingRatio` is a relative parameter for the damping stiffness. The absolute damping stiffness will be set to 0.75 x dt^3, where if x=1, the beginning of time step Newmark incremental potential Hessian (with damping term) will be equal to that of backward Euler, which provides us a good basis for setting damping stiffness. To directly set damping stiffness, use keyword `dampingStiff`.
-Also, note that we used a smaller time step size at `0.005`s as this is better for the stability of Newmark integration and also for the accuracy of lagged Rayleigh damping.
+Here we also enable lagged Rayleigh damping using `dampingRatio`. Damping can be useful both for predictive or realistic simulation control of damping and also to extend the effective stability of the underlying Newmark time integration method. The number (say x) followed by `dampingRatio` is a relative parameter for the damping stiffness. The absolute damping stiffness will be set to 0.75 x dt^3, where if x=1, the beginning of time step Newmark incremental potential Hessian (with damping term) will be equal to that of implicit Euler. This provides a starting basis for intuitively setting damping stiffness. To alternately directly set damping stiffness use the keyword `dampingStiff`.
+Here in this demo note that we used a smaller time step size at `0.005`s as this is better for the stability of Newmark integration.
 <table>
     <tr>
         <th>Newmark, dampingRatio 0.1</th>
