@@ -1,7 +1,9 @@
 ## Table of Contents
 
-[Setup](#setup)
+* [Setup](#setup)
 
-[Hello World](#hello-world)
+* [Hello World](#hello-world)
 
-[Physical Materials and Time Steppers](#physical-materials-and-time-steppers)
+* [Physical Materials and Time Steppers](#physical-materials-and-time-steppers)
+
+** [Stiffer Material](#stiffer-material)
