@@ -1,3 +1,4 @@
-# Table of Contents
+## Table of Contents
 [Setup](#setup)
+
 [Hello World](#hello-world)
