@@ -409,7 +409,7 @@ Here in this demo note that we used a smaller time step size at `0.005`s as this
 ### Accuracy Control
 
 #### Time Integration Accuracy
-To control time integration accuracy, one can use the `tol` keyword to set Newton tolerance on the infinity norm of the Newton increment in the velocity unit (scaled with bounding box size).
+Time integration accuracy determines how accurate the dynamic time step solve is satisfied. To set the requested time integration accuracy, we can use the `tol` keyword to set Newton tolerance on the infinity norm of the Newton increment in the velocity unit (scaled with bounding box size).
 
 By default, IPC uses
 <pre>
@@ -418,12 +418,12 @@ tol 1
 </pre>
 where the number following `tol` is the number of tolerances provided, here we provide `1` tolerance which is `1e-2`. This will be set to all time-steps where, with a bounding box diagonal length l, the solver will stop once the current Newton increment cannot change any nodal velocity larger than 1e-2l m/s even if a full step is taken.
 
-If multiple tolerances are provided, IPC will apply them in sequence to different time steps. When the time step number exceeds the number of tolerances provided, IPC will use the last provided tolerance for those frames.
+For experimentation, if multiple tolerances are provided, IPC will apply them in sequence to different time steps. When the time step number exceeds the number of tolerances provided, IPC will use the last provided tolerance for those frames.
 
-In our experiments, `1e-2` is a relatively large tolerance that consistently provides visually good results without artifacts like early stopping or jittering. We’ve also tested from `1e-3` to `1e-6` that can provide even better accuracy, thus better momentum conservation, for specific applications, but note that the cost can also be more expensive.
+In our experiments, `1e-2` is a relatively large tolerance that consistently provides visually good results without artifacts like early stopping or jittering. We’ve also tested IPC convergence to time-integration accuracies down to `1e-6`. These enable improved accuracy for specific applications, but note that compute costs can then likewise also be more expensive.
 
 #### Contact Accuracy
-There are 3 kinds of contact accuracy in IPC, the distance (`dHat`) that IPC sees objects as attaching and exert contact forces, the relative tangent velocity (`epsv`) that IPC sees the attached objects as not sliding and exert static friction forces, and the maximum amount of friction iterations (`fricIterAmt`) that IPC updates friction tangent and normal forces.
+There are 3 additional accuracies for IPC. Each controls a contact accuracy in IPC: the distance (`dHat`) that IPC sees objects as touching/attaching to exert contact forces; the relative tangent velocity (`epsv`) determining where IPC sees the touching objects as not sliding and so exerts static friction forces; and the maximum amount of friction iterations (`fricIterAmt`) that IPC updates friction tangent and normal forces.
 
 By default IPC uses
 <pre>
