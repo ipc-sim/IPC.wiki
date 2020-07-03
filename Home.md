@@ -29,7 +29,7 @@ The config is simple:
 * <em>Note that the order of the blocks in the script file does not matter.</em>
 
 ## Physical Materials and Time Steppers
-Now let’s make some changes to the hello world script to make the simulation more interesting!
+Now let’s make some changes to the hello world script to make the simulation more interesting.
 
 ### Stiffer Material
 By default, IPC uses material parameters at
@@ -54,7 +54,7 @@ The added texts here are added to set the Young’s Modulus 10x larger than defa
 
 ![stiffer](https://github.com/ipc-sim/IPC/blob/master/wiki/img/stiffer.gif)
 
-Yes! The boxes are stiffer now!
+Yes! The boxes are stiffer now.
 
 ### Multiple Materials
 We can also set different materials for different objects: (`input/tutorialExamples/2cubesFall_heavyTop.txt`)
@@ -72,13 +72,13 @@ Adding the `material` keyword together with density (kg/m^3), Young’s modulus 
 
 ![diffStiff](https://github.com/ipc-sim/IPC/blob/master/wiki/img/diffStiff.gif)
 
-As we see the top box is nearly rigid now and the bottom box deforms more! (Here we rendered softer material with a lighter color.) Even with this super stiff material IPC stays robust and accurate.
+As we see the top box is nearly rigid now and the bottom box deforms more. (Here we rendered softer material with a lighter color.) Even with this super stiff material IPC stays robust and accurate.
 
 ### Simulation Time and Time Step Size
 By default IPC simulates a scene for 5 seconds with a time step size of 0.025s, generating 200 frames.
 
 #### Smaller Time Step Sizes
-To get more energetic animation we can use smaller time step sizes to reduce the numerical damping of implicit Euler time integration: (`input/tutorialExamples/2cubesFall_smallerDt.txt`)
+One option to get more energetic animation (while sticking with implicit Euler stepping -- see also Newmark stepping with IPC below) is to apply smaller time step sizes to reduce the numerical damping of implicit Euler time integration: (`input/tutorialExamples/2cubesFall_smallerDt.txt`)
 ```diff
 shapes input 2
 input/tetMeshes/cube.msh 0 3 0  0 0 0  1 1 1
