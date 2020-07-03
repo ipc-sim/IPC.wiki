@@ -1,14 +1,14 @@
 # IPC Quick Start Guide
 
 ## Setup
-After compiling IPC, we need to create 3 folders named `1`, `8`, `12` in `input/` to be able to use `batch.py` to conveniently run IPC with multi-threaded direct linear solvers (CHOLMOD).
+After compiling IPC we need to create 3 folders named `1`, `8`, `12` in `input/` to be able to use `batch.py` to conveniently run IPC with multi-threaded direct linear solvers (CHOLMOD).
 
 ## Hello World
-If we copy `input/tutorialExamples/2cubesFall.txt` to any one of the folders `input/1`, `input/8`, or `input/12` depending on how many threads we want to use for each linear solver, and then in the root directory run
+Copy `input/tutorialExamples/2cubesFall.txt` to any one of the folders `input/1`, `input/8`, or `input/12` depending on how many threads we want to use for each linear solver. Then in the root directory run
 
 `python batch.py`
 
-We will obtain the “Hello World” simulation results of IPC with 2 cubes falling together to the ground!
+We will obtain the “Hello World” simulation results of IPC with 2 cubes falling together to the ground.
 
 ![helloWorld](https://github.com/ipc-sim/IPC/blob/master/wiki/img/helloWorld.gif)
 
