@@ -22,7 +22,7 @@ selfFric 0.1
 
 ground 0.1 0
 </pre>
-Very simple:
+The config is simple:
 * The `shapes` block specifies 2 cubes, placed one upon each other (first 3 numbers are translation x, y, z) without rotation (middle 3 numbers, Euler angle in degree) or scalings (last 3 numbers) to the original geometry. Here we provide a lot of input shapes (tetrahedral meshes in .msh) in `input/tetMeshes/`. We will talk about how to use other shapes later.
 * Then we use `selfFric` to set friction coefficient between objects to `0.1`, if we don’t specify it by default it is simply `0`. (IPC sees inter-object contact as equivalent to self-contact.)
 * Finally, we add a ground plane (halfspace) also with friction coefficient `0.1` at `y=0`. Here the plane is infinitely large and analytical, the meshed plane we saw is just for easy rendering.
