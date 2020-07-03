@@ -406,12 +406,6 @@ Also, note that we used a smaller time step size at `0.005`s as this is better f
     </tr>
 </table>
 
-Total energy (kinetic + gravity + elasticity) plot:
-
-![energyPlot](https://github.com/ipc-sim/IPC/blob/master/wiki/img/energyPlot.png)
-
-<em>Note that applying IPC for energy preserving simulation is still active research.</em>
-
 ### Accuracy Control
 
 #### Time Integration Accuracy
