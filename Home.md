@@ -201,9 +201,9 @@ The above script sets the bottom box to kinematically rotate (around its current
 ![rotMCO](https://github.com/ipc-sim/IPC/blob/master/wiki/img/rotMCO.gif)
 
 ### Codimensional Collisions
-Since IPC contact handling is based on distances, it directly supports codimensional (surfaces, edges, points) kinematic collision objects!
+IPC contact handling is based on distances and so directly supports codimensional (surfaces, edges, points) kinematic collision objects!
 
-<em>But note that currently, IPC does not include codimensional objects simulation like discrete shells or rods.</em>
+<em>Note: currently, IPC does not yet include simulated codimensional materials like shells or rods.</em>
 
 #### Closed Surface
 If we script the motion of an object, then for a closed surface the interior tessellation is unnecessary, and we can directly use a surface mesh (.obj file)! 
@@ -322,16 +322,16 @@ selfFric 0.1
 ground 0.1 0
 ```
 One can append as many `NBC` commands as needed after each shape line. Each `NBC` command is followed by 9 floating-point numbers, the first 6 form the relative bounding box coordinates of the bottom-left and top-right corner of the selection cuboid, and the last 3 forms the linear acceleration in the unit of m/s^2. Here torque is not supported as it is node position dependent and so more complicated, which is also not usually used as Neumann bounary conditions.
-Similar to the configuration in our Dirichlet example, the above script first selects all vertices in the left-back and drag them with an extra acceleration of (`-50`, `0`, `-50`) m/s^2, and then it selects the right-front vertices and moves them with an extra acceleration of (`50`, `0`, `50`) m/s^2:
+Similar to the configuration in our Dirichlet example, the above script first selects all vertices in the left-back and drags them with an extra acceleration of (`-50`, `0`, `-50`) m/s^2, and then it selects the right-front vertices and moves them with an extra acceleration of (`50`, `0`, `50`) m/s^2:
 
 ![NBC](https://github.com/ipc-sim/IPC/blob/master/wiki/img/NBC.gif)
 
-Unlike Dirichlet boundary conditions, here Neumann boundary condition does not directly affect the vertical motion of the object, and it elongates the object only to a static state but not further.
+Unlike Dirichlet boundary conditions, here the Neumann boundary condition does not directly affect the vertical motion of the object, and it elongates the object only to a static state but not further.
 
 ## Advanced Settings
 
 ### Input Mesh Sequence
-The way of setting kinematic collision objects provided by IPC script only supports simple translations or rotations. To support more complex kinematic collision objects, IPC allows using input mesh file sequences.
+The ways of setting kinematic collision object motion described earlier so far support just simple translations or rotations. To support more complex scripting of kinematic collision objects, IPC allows use of input mesh file sequences.
 
 For example, we can specify a folder path to the kinematic collision objects: (`input/tutorialExamples/advanced/2cubesFall_rotateCO_meshSeq.txt`)
 ```diff
