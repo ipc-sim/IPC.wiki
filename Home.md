@@ -349,9 +349,9 @@ zoom 0.3
 In the specified folder `input/segMeshes/sequence` we provide the mesh files (here .seg, or .obj that can be automatically transformed by IPC) of the triangle wire in each frame as n.seg or n.obj, where n is the number of the frame. Here we simply use the mesh output of our triangle wire kinematic collision object simulation, and we are able to reproduce that simulation by loading the triangle wire mesh sequence files! Note that the input sequence must maintain the correct vertex correspondence to the one specified in the `shapes` block.
 
 ### Attaching Configuration Initialization
-To initialize attaching configuration, IPC requires a tiny positive gap because IPC does not support the exact attaching configuration (0 distance).
+To initialize "attached" configurations, IPC requires a tiny positive gap as it does not support the 0-distance configurations.
 
-The following script set the upper box in the hello world example right above the lower one: (`input/tutorialExamples/advanced/2cubesFall_attach.txt`)
+The following script sets the upper box in the hello world example right above the lower one: (`input/tutorialExamples/advanced/2cubesFall_attach.txt`)
 ```diff
 shapes input 2
 - input/tetMeshes/cube.msh 0 3 0  0 0 0  1 1 1
@@ -365,7 +365,7 @@ ground 0.1 0
 
 ![attach](https://github.com/ipc-sim/IPC/blob/master/wiki/img/attach.gif)
 
-The initial gap is barely visible. In our experience, IPC’s tiny contact gap can be small enough to even fool the ray intersection checks in rendering algorithms and the rendering of transparent objects can have artifacts on the contact surface (so for our “squeeze out” example in the SIGGRAPH paper, we manually set offsets in the renderer). In fact, in the real world, nothing can have 0 distances, i.e. even atoms are separate from each other with around 1nm distance, and exactly overlapping matter will trigger nuclear reactions.
+Note the initial gap here is barely visible. In our experience we can set IPC’s contact gap as small as practically needed; i.e., even small enough to fool the ray intersection checks in rendering algorithms. Thus rendering of transparent objects with IPC's small gaps can even have artifacts for valid non-intersecting configurations of the contact surfaces (so, for example, to render the IPC “squeeze out” example, we manually set offsets in the renderer despite having physically correct non-intersecting shapes). Similarly, no two objects can have 0 distance separation : ); even atoms are separate from each other. 
 
 ### Newmark Integration with Lagged Rayleigh Damping
 IPC supports using Newmark time integration for better energy preservation. This can be simply done by explicitly setting the time integration method. 
