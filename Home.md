@@ -95,7 +95,7 @@ The `time` command here set the simulation time to `5s` and time step size to `0
 ![smallerDt](https://github.com/ipc-sim/IPC/blob/master/wiki/img/smallerDt.gif)
 
 #### Larger Time Step Sizes (Nearly Quasi-Static)
-One of the exciting features of IPC is that it is robust enough to support even larger time step sizes (nearly quasi-static solves)! For example, we can simulate our hello world example with dt=1s: (`input/tutorialExamples/2cubesFall_largerDt.txt`)
+One of the exciting features of IPC is that it is robust enough to support extremely large time step sizes on the order of seconds with implicit Euler. In turn this enables rapid solution of equilibrium conditions subject to contact, friction and large deformation (via nearly quasi-static solves with numerical damping). For example, we can simulate our hello world example with dt=1s: (`input/tutorialExamples/2cubesFall_largerDt.txt`)
 ```diff
 shapes input 2
 input/tetMeshes/cube.msh 0 3 0  0 0 0  1 1 1
