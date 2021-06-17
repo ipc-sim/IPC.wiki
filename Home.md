@@ -439,7 +439,7 @@ The default setting provides a good trade-off between accuracy and efficiency, w
 ### Use Your Own Mesh
 For codimensional collision objects (including closed surfaces), one can directly specify the path to their own mesh files (.obj, .seg, or .pt) in the script to use it.
 
-For the simulated objects that are tetrahedral meshes, IPC uses a special ASCII version of .msh file format. The format specification can be found in functions `IglUtils::readTetMesh()` and `IglUtils::saveTetMesh()` in `Utils/IglUtils.cpp`. 
+For the simulated objects that are tetrahedral meshes, IPC supports [MSH files](https://gmsh.info/doc/texinfo/gmsh.html#File-formats). IPC supports both ASCII and binary encoded version 2.2 and 4.1 files through the use of [MshIO](https://github.com/qnzhou/MshIO). IPC also supports ASCII version 4.0 MSH files via a custom reader and writer (`IglUtils::readTetMesh_msh4()` and `IglUtils::saveTetMesh_msh4()` in `Utils/IglUtils.cpp`). 
 
 If one has a watertight surface mesh, we provide a convenient interface to tetrahedralize the mesh with Tetgen:
 In the root directory, run command
