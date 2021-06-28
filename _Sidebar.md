@@ -22,7 +22,7 @@
 * [Boundary Conditions](#boundary-conditions)
   * [Dirichlet](#dirichlet)
   * [Neumann](#neumann)
-  * [Timed Boundary Conditions) #timed-bc
+  * [Timed Boundary Conditions](#timed-boundary-conditions)
 
 * [Advanced Settings](#advanced-settings)
   * [Input Mesh Sequence](#input-mesh-sequence)
