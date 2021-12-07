@@ -30,6 +30,6 @@
   * [Newmark Integration](#newmark-integration-with-lagged-rayleigh-damping)
   * [Accuracy Control](#accuracy-control)
   * [Use Your Own Mesh](#use-your-own-mesh)
-  * [Restart a Simulation](#restart-a-simulation)
+  * [Restarting a Simulation](#restarting-a-simulation)
 
 * [More Simulation Examples](#more-simulation-examples)
